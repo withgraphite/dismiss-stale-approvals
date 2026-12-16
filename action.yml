@@ -45,9 +45,13 @@ runs:
 
     - name: Read SHAs
       shell: bash
-      run: |
-       echo "HEAD_SHA=${{ github.event.pull_request.head.sha }}" >> $GITHUB_ENV
-       echo "BASE_SHA=${{ github.event.pull_request.base.sha }}" >> $GITHUB_ENV
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        BASE_REF: ${{ github.event.pull_request.base.ref }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      run: bash "$GITHUB_ACTION_PATH/read_shas.sh" >> "$GITHUB_ENV"
 
     - name: Check if diff has changed
       continue-on-error: true

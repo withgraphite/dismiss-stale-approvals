@@ -21,3 +21,6 @@ jobs:
 
        - name: Validate syntax
          run: bash -n *.sh
+
+       - name: Test PR head and base selection
+         run: bash tests/read_shas.sh
